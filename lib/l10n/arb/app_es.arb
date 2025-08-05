@@ -27,5 +27,81 @@
     "getStarted": "Comenzar",
     "@getStarted": {
         "description": "Texto del botón para comenzar con la aplicación"
+    },
+    "createTimer": "Crear Temporizador",
+    "@createTimer": {
+        "description": "Título para la página de crear temporizador"
+    },
+    "project": "Proyecto",
+    "@project": {
+        "description": "Etiqueta para selección de proyecto"
+    },
+    "task": "Tarea",
+    "@task": {
+        "description": "Etiqueta para selección de tarea"
+    },
+    "description": "Descripción",
+    "@description": {
+        "description": "Etiqueta para campo de descripción"
+    },
+    "makeFavorite": "Marcar como Favorito",
+    "@makeFavorite": {
+        "description": "Etiqueta para casilla de favorito"
+    },
+    "timesheets": "Hojas de Tiempo",
+    "@timesheets": {
+        "description": "Título de pestaña para hojas de tiempo"
+    },
+    "details": "Detalles",
+    "@details": {
+        "description": "Título de pestaña para detalles"
+    },
+    "deadline": "Fecha Límite",
+    "@deadline": {
+        "description": "Etiqueta para campo de fecha límite"
+    },
+    "assignedTo": "Asignado a",
+    "@assignedTo": {
+        "description": "Etiqueta para campo de asignado a"
+    },
+    "completedRecords": "Registros Completados",
+    "@completedRecords": {
+        "description": "Título para sección de registros completados"
+    },
+    "readMore": "Leer Más",
+    "@readMore": {
+        "description": "Texto para botón de leer más"
+    },
+    "pageNotFound": "Página No Encontrada",
+    "@pageNotFound": {
+        "description": "Título para página de error 404"
+    },
+    "pageNotFoundMessage": "Página no encontrada",
+    "@pageNotFoundMessage": {
+        "description": "Mensaje para página de error 404"
+    },
+    "goHome": "Ir al Inicio",
+    "@goHome": {
+        "description": "Botón para navegar a la página de inicio"
+    },
+    "noTimersForTask": "Aún no hay temporizadores para esta tarea.",
+    "@noTimersForTask": {
+        "description": "Mensaje mostrado cuando la tarea no tiene temporizadores"
+    },
+    "createTimerForTask": "Crea un temporizador para comenzar a rastrear el tiempo para esta tarea.",
+    "@createTimerForTask": {
+        "description": "Mensaje que anima al usuario a crear temporizador para la tarea"
+    },
+    "taskNotFound": "Tarea no encontrada",
+    "@taskNotFound": {
+        "description": "Mensaje de error cuando la tarea no se encuentra"
+    },
+    "taskNotFoundDescription": "Esta tarea no pudo ser encontrada",
+    "@taskNotFoundDescription": {
+        "description": "Descripción para error de tarea no encontrada"
+    },
+    "unknownProject": "desconocido",
+    "@unknownProject": {
+        "description": "Nombre de proyecto por defecto cuando el proyecto es desconocido"
     }
 }

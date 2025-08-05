@@ -8,6 +8,7 @@ import 'package:fleek/features/time_sheets/cubit/time_sheet_cubit_dart_cubit.dar
 import 'package:fleek/features/timer/cubit/create_timer_cubit.dart';
 import 'package:fleek/features/timer/cubit/timer_cubit.dart';
 import 'package:fleek/features/timer/view/widgets/custom_drop_down.dart';
+import 'package:fleek/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -51,7 +52,7 @@ class CreateTimerPage extends StatelessWidget {
                         children: [
                           // Project Dropdown
                           CustomDropdown(
-                            label: 'Project',
+                            label: context.l10n.project,
                             value: createTimerState.selectedProjectId,
                             items: timerState.projects.map((project) {
                               return DropdownMenuItem<String>(
@@ -75,7 +76,7 @@ class CreateTimerPage extends StatelessWidget {
 
                           // Task Dropdown
                           CustomDropdown(
-                            label: 'Task',
+                            label: context.l10n.task,
                             value: createTimerState.selectedTaskId,
                             items: createTimerState.selectedProjectId != null
                                 ? timerState.tasks
@@ -111,7 +112,7 @@ class CreateTimerPage extends StatelessWidget {
                           // Description Field
                           _buildTextField(
                             context,
-                            label: 'Description',
+                            label: context.l10n.description,
                             controller: context
                                 .read<CreateTimerCubit>()
                                 .descriptionController,
@@ -137,7 +138,7 @@ class CreateTimerPage extends StatelessWidget {
 
                           const Spacer(),
                           AppButton.primaryBtn(
-                            label: 'Create Timer',
+                            label: context.l10n.createTimer,
                             onTap: () => _createTimer(context),
                             context: context,
                           ),
@@ -209,7 +210,7 @@ class CreateTimerPage extends StatelessWidget {
         ),
         gapW8,
         Text(
-          'Make Favorite',
+          context.l10n.makeFavorite,
           style: AppTextStyles.bodyLarge.copyWith(
             color: context.colorScheme.onSurface,
           ),

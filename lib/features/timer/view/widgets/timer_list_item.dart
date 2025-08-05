@@ -7,6 +7,7 @@ import 'package:fleek/config/theme/app_colors.dart';
 import 'package:fleek/config/theme/theme_extensions.dart';
 import 'package:fleek/features/timer/cubit/timer_cubit.dart';
 import 'package:fleek/features/timer/models/models.dart';
+import 'package:fleek/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -105,9 +106,9 @@ class TimerListItem extends StatelessWidget {
                             gapW4,
                             Expanded(
                               child: Text(
-                                _formatDeadline(
+                                '${context.l10n.deadline} ${_formatDeadline(
                                   task.deadline ?? DateTime.now(),
-                                ),
+                                )}',
                                 style: AppTextStyles.bodyMedium,
                                 maxLines: 2,
                                 overflow: TextOverflow.visible,
@@ -198,7 +199,7 @@ class TimerListItem extends StatelessWidget {
     final month = deadline.month.toString().padLeft(2, '0');
     final day = deadline.day.toString().padLeft(2, '0');
     final year = deadline.year;
-    return 'Deadline $month/$day/$year';
+    return '$month/$day/$year';
   }
 
   String _formatDuration(Duration duration) {

@@ -7,6 +7,7 @@ import 'package:fleek/config/theme/theme_extensions.dart';
 import 'package:fleek/features/timer/cubit/collapsible_timer_cubit.dart';
 import 'package:fleek/features/timer/models/models.dart';
 import 'package:fleek/features/timer/view/widgets/timer_action_button.dart';
+import 'package:fleek/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -166,7 +167,7 @@ class CollapsibleTimerItem extends StatelessWidget {
                                     MainAxisAlignment.spaceBetween,
                                 children: [
                                   Text(
-                                    'Description',
+                                    context.l10n.description,
                                     style: AppTextStyles.bodySmall,
                                   ),
                                   Container(
@@ -193,7 +194,7 @@ class CollapsibleTimerItem extends StatelessWidget {
                                 InkWell(
                                   onTap: () {},
                                   child: Text(
-                                    'Read More',
+                                    context.l10n.readMore,
                                     style: AppTextStyles.bodySmall,
                                   ),
                                 ),

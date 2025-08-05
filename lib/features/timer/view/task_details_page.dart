@@ -2,24 +2,42 @@ import 'package:fleek/app/core/contants/utils/app_padding.dart';
 import 'package:fleek/app/core/contants/utils/sizes.dart';
 import 'package:fleek/config/app_text_styles/app_text_styles.dart';
 import 'package:fleek/config/theme/theme_extensions.dart';
+import 'package:fleek/features/timer/cubit/task_details_cubit.dart';
 import 'package:fleek/features/timer/cubit/timer_cubit.dart';
 import 'package:fleek/features/timer/models/models.dart';
 import 'package:fleek/features/timer/view/widgets/collapsible_timer_item.dart';
+import 'package:fleek/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-class TaskDetailsPage extends StatefulWidget {
+class TaskDetailsPage extends StatelessWidget {
   const TaskDetailsPage({
     required this.taskId,
     super.key,
   });
+
   final String taskId;
 
   @override
-  State<TaskDetailsPage> createState() => _TaskDetailsPageState();
+  Widget build(BuildContext context) {
+    return BlocProvider(
+      create: (context) => TaskDetailsCubit(
+        taskId: taskId,
+        timerCubit: context.read<TimerCubit>(),
+      ),
+      child: const _TaskDetailsView(),
+    );
+  }
 }
 
-class _TaskDetailsPageState extends State<TaskDetailsPage>
+class _TaskDetailsView extends StatefulWidget {
+  const _TaskDetailsView();
+
+  @override
+  State<_TaskDetailsView> createState() => _TaskDetailsViewState();
+}
+
+class _TaskDetailsViewState extends State<_TaskDetailsView>
     with SingleTickerProviderStateMixin {
   late TabController _tabController;
 
@@ -37,21 +55,32 @@ class _TaskDetailsPageState extends State<TaskDetailsPage>
 
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<TimerCubit, TimerState>(
+    return BlocBuilder<TaskDetailsCubit, TaskDetailsState>(
       builder: (context, state) {
-        // Handle case when task is not found
-        final task = state.tasks.firstWhere(
-          (t) => t.id == widget.taskId,
-          orElse: () => Task.create(
-            name: 'Task not found',
-            description: 'This task could not be found',
-            projectId: 'unknown',
-          ),
-        );
+        if (state.isLoading) {
+          return Container(
+            decoration: BoxDecoration(
+              gradient: context.backgroundGradient,
+            ),
+            child: const Scaffold(
+              backgroundColor: Colors.transparent,
+              body: Center(
+                child: CircularProgressIndicator(),
+              ),
+            ),
+          );
+        }
 
-        final taskTimers = state.timers
-            .where((t) => t.taskId == widget.taskId)
-            .toList();
+        final task = state.task!;
+
+        // Handle localized error messages for task not found
+        final displayName = task.name == 'Task not found'
+            ? context.l10n.taskNotFound
+            : task.name;
+        // final displayDescription =
+        //     task.description == 'This task could not be found'
+        //     ? context.l10n.taskNotFoundDescription
+        //     : task.description;
 
         return Container(
           decoration: BoxDecoration(
@@ -60,7 +89,7 @@ class _TaskDetailsPageState extends State<TaskDetailsPage>
           child: Scaffold(
             backgroundColor: Colors.transparent,
             appBar: AppBar(
-              title: Text(task.name),
+              title: Text(displayName),
               backgroundColor: Colors.transparent,
               bottom: TabBar(
                 controller: _tabController,
@@ -75,17 +104,17 @@ class _TaskDetailsPageState extends State<TaskDetailsPage>
                 dividerHeight: 2,
                 unselectedLabelStyle: context.textTheme.labelLarge,
                 unselectedLabelColor: context.colorScheme.onSurface,
-                tabs: const [
-                  Tab(text: 'Timesheets'),
-                  Tab(text: 'Details'),
+                tabs: [
+                  Tab(text: context.l10n.timesheets),
+                  Tab(text: context.l10n.details),
                 ],
               ),
             ),
             body: TabBarView(
               controller: _tabController,
               children: [
-                _buildTimesheetsTab(context, taskTimers),
-                _buildDetailsTab(context, task),
+                _buildTimesheetsTab(context, state),
+                _buildDetailsTab(context, task, state),
               ],
             ),
           ),
@@ -94,7 +123,19 @@ class _TaskDetailsPageState extends State<TaskDetailsPage>
     );
   }
 
-  Widget _buildDetailsTab(BuildContext context, Task task) {
+  Widget _buildDetailsTab(
+    BuildContext context,
+    Task task,
+    TaskDetailsState state,
+  ) {
+    final cubit = context.read<TaskDetailsCubit>();
+
+    // Handle localized error messages for task not found
+    final displayDescription =
+        task.description == 'This task could not be found'
+        ? context.l10n.taskNotFoundDescription
+        : task.description;
+
     return Padding(
       padding: const EdgeInsets.all(16),
       child: Column(
@@ -111,7 +152,7 @@ class _TaskDetailsPageState extends State<TaskDetailsPage>
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'Project',
+                    context.l10n.project,
                     style: AppTextStyles.bodySmall,
                   ),
                   gapH4,
@@ -130,9 +171,7 @@ class _TaskDetailsPageState extends State<TaskDetailsPage>
                       // Project and task information
                       Expanded(
                         child: Text(
-                          context.read<TimerCubit>().getProjectName(
-                            task.projectId,
-                          ),
+                          cubit.getProjectName(task.projectId),
                           style: AppTextStyles.titleMedium,
                         ),
                       ),
@@ -140,9 +179,15 @@ class _TaskDetailsPageState extends State<TaskDetailsPage>
                   ),
                   gapH16,
                   if (task.deadline != null)
-                    _buildDetailColumn('Deadline', _formatDate(task.deadline!)),
+                    _buildDetailColumn(
+                      context.l10n.deadline,
+                      cubit.formatDate(task.deadline!),
+                    ),
                   if (task.assignedTo != null)
-                    _buildDetailColumn('Assigned to', task.assignedTo!),
+                    _buildDetailColumn(
+                      context.l10n.assignedTo,
+                      task.assignedTo!,
+                    ),
                 ],
               ),
             ),
@@ -160,11 +205,11 @@ class _TaskDetailsPageState extends State<TaskDetailsPage>
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'Description',
+                    context.l10n.description,
                     style: context.textTheme.bodyMedium,
                   ),
                   Text(
-                    task.description ?? '',
+                    displayDescription ?? '',
                     style: context.textTheme.titleSmall,
                   ),
                 ],
@@ -176,16 +221,8 @@ class _TaskDetailsPageState extends State<TaskDetailsPage>
     );
   }
 
-  Widget _buildTimesheetsTab(BuildContext context, List<Timer> timers) {
-    // Separate active and completed timers
-    final activeTimers = timers
-        .where((t) => t.status != TimerStatus.completed)
-        .toList();
-    final completedTimers = timers
-        .where((t) => t.status == TimerStatus.completed)
-        .toList();
-
-    if (activeTimers.isEmpty && completedTimers.isEmpty) {
+  Widget _buildTimesheetsTab(BuildContext context, TaskDetailsState state) {
+    if (state.activeTimers.isEmpty && state.completedTimers.isEmpty) {
       return Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -197,14 +234,14 @@ class _TaskDetailsPageState extends State<TaskDetailsPage>
             ),
             gapH16,
             Text(
-              'No timers for this task yet.',
+              context.l10n.noTimersForTask,
               style: AppTextStyles.bodyLarge.copyWith(
                 color: context.colorScheme.onSurfaceVariant,
               ),
             ),
             gapH8,
             Text(
-              'Create a timer to start tracking time for this task.',
+              context.l10n.createTimerForTask,
               style: AppTextStyles.bodyMedium.copyWith(
                 color: context.colorScheme.onSurfaceVariant,
               ),
@@ -220,17 +257,17 @@ class _TaskDetailsPageState extends State<TaskDetailsPage>
       children: [
         gapH20,
         // Active Timers Section
-        if (activeTimers.isNotEmpty) ...[
-          ...activeTimers.map(
+        if (state.activeTimers.isNotEmpty) ...[
+          ...state.activeTimers.map(
             (timer) => CollapsibleTimerItem(timer: timer),
           ),
         ],
 
         // Completed Timers Section
-        if (completedTimers.isNotEmpty) ...[
-          Text('Completed Records', style: AppTextStyles.bodySmall),
+        if (state.completedTimers.isNotEmpty) ...[
+          Text(context.l10n.completedRecords, style: AppTextStyles.bodySmall),
           gapH8,
-          ...completedTimers.map(
+          ...state.completedTimers.map(
             (timer) => Padding(
               padding: const EdgeInsets.only(bottom: 12),
               child: CollapsibleTimerItem(timer: timer),
@@ -252,9 +289,5 @@ class _TaskDetailsPageState extends State<TaskDetailsPage>
         ],
       ),
     );
-  }
-
-  String _formatDate(DateTime date) {
-    return '${date.day}/${date.month}/${date.year}';
   }
 }

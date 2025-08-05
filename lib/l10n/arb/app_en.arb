@@ -29,5 +29,81 @@
     "getStarted": "Get Started",
     "@getStarted": {
         "description": "Button text to get started with the app"
+    },
+    "createTimer": "Create Timer",
+    "@createTimer": {
+        "description": "Title for the create timer page"
+    },
+    "project": "Project",
+    "@project": {
+        "description": "Label for project selection"
+    },
+    "task": "Task",
+    "@task": {
+        "description": "Label for task selection"
+    },
+    "description": "Description",
+    "@description": {
+        "description": "Label for description field"
+    },
+    "makeFavorite": "Make Favorite",
+    "@makeFavorite": {
+        "description": "Label for favorite checkbox"
+    },
+    "timesheets": "Timesheets",
+    "@timesheets": {
+        "description": "Tab title for timesheets"
+    },
+    "details": "Details",
+    "@details": {
+        "description": "Tab title for details"
+    },
+    "deadline": "Deadline",
+    "@deadline": {
+        "description": "Label for deadline field"
+    },
+    "assignedTo": "Assigned to",
+    "@assignedTo": {
+        "description": "Label for assigned to field"
+    },
+    "completedRecords": "Completed Records",
+    "@completedRecords": {
+        "description": "Title for completed records section"
+    },
+    "readMore": "Read More",
+    "@readMore": {
+        "description": "Text for read more button"
+    },
+    "pageNotFound": "Page Not Found",
+    "@pageNotFound": {
+        "description": "Title for 404 error page"
+    },
+    "pageNotFoundMessage": "Page not found",
+    "@pageNotFoundMessage": {
+        "description": "Message for 404 error page"
+    },
+    "goHome": "Go Home",
+    "@goHome": {
+        "description": "Button to navigate to home page"
+    },
+    "noTimersForTask": "No timers for this task yet.",
+    "@noTimersForTask": {
+        "description": "Message shown when task has no timers"
+    },
+    "createTimerForTask": "Create a timer to start tracking time for this task.",
+    "@createTimerForTask": {
+        "description": "Message encouraging user to create timer for task"
+    },
+    "taskNotFound": "Task not found",
+    "@taskNotFound": {
+        "description": "Error message when task is not found"
+    },
+    "taskNotFoundDescription": "This task could not be found",
+    "@taskNotFoundDescription": {
+        "description": "Description for task not found error"
+    },
+    "unknownProject": "unknown",
+    "@unknownProject": {
+        "description": "Default project name when project is unknown"
     }
 }

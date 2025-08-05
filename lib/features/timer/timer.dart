@@ -1,5 +1,6 @@
 export 'cubit/collapsible_timer_cubit.dart';
 export 'cubit/create_timer_cubit.dart';
+export 'cubit/task_details_cubit.dart';
 export 'cubit/timer_cubit.dart';
 export 'models/models.dart';
 export 'view/create_timer_page.dart';

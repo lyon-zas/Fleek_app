@@ -1,6 +1,7 @@
 import 'package:fleek/app/router/routes.dart';
 import 'package:fleek/features/time_sheets/view/time_sheet_page.dart';
 import 'package:fleek/features/timer/timer.dart';
+import 'package:fleek/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -12,16 +13,19 @@ class AppRouter {
       return null;
     },
     errorBuilder: (context, state) => Scaffold(
-      appBar: AppBar(title: const Text('Page Not Found')),
+      appBar: AppBar(title: Text(context.l10n.pageNotFound)),
       body: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            const Text('Page not found', style: TextStyle(fontSize: 24)),
+            Text(
+              context.l10n.pageNotFoundMessage,
+              style: const TextStyle(fontSize: 24),
+            ),
             const SizedBox(height: 16),
             ElevatedButton(
               onPressed: () => context.go(AppRoutes.home),
-              child: const Text('Go Home'),
+              child: Text(context.l10n.goHome),
             ),
           ],
         ),
