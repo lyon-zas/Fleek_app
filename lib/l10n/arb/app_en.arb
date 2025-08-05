@@ -3,5 +3,31 @@
     "counterAppBarTitle": "Counter",
     "@counterAppBarTitle": {
         "description": "Text shown in the AppBar of the Counter Page"
+    },
+    "timeSheetAppBarTitle": "Timesheets",
+    "oddo":"Odoo",       
+    "favourites":"Favourites",      
+    "local": "Local",
+          
+    
+    "noLocalTimesheets": "You don't have any local timesheets",
+    "@noLocalTimesheets": {
+        "description": "Message shown when user has no local timesheets"
+    },
+    "createTimerToBegin": "Create a timer to begin tracking time",
+    "@createTimerToBegin": {
+        "description": "Message encouraging user to create a timer to start tracking time"
+    },
+    "noOdooTimesheets": "You don't have any odoo timesheets",
+    "@noOdooTimesheets": {
+        "description": "Message shown when user has no Odoo timesheets"
+    },
+    "synchronizeWithOdoo": "Synchronize with odoo to get started",
+    "@synchronizeWithOdoo": {
+        "description": "Message encouraging user to synchronize with Odoo"
+    },
+    "getStarted": "Get Started",
+    "@getStarted": {
+        "description": "Button text to get started with the app"
     }
 }

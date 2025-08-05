@@ -114,7 +114,7 @@ class AppColors {
     errorContainer: error90,
     onErrorContainer: error10,
     surface: neutral99,
-    onSurface: neutral10,
+    onSurface: neutral100,
     surfaceContainerHighest: neutralVariant90,
     onSurfaceVariant: neutralVariant30,
     outline: neutralVariant50,
@@ -147,7 +147,7 @@ class AppColors {
     errorContainer: error30,
     onErrorContainer: error90,
     surface: neutral10,
-    onSurface: neutral90,
+    onSurface: neutral100,
     surfaceContainerHighest: neutralVariant30,
     onSurfaceVariant: neutralVariant80,
     outline: neutralVariant60,
@@ -203,4 +203,21 @@ class AppColors {
   static const Color favorite = Color(0xFFFFD700);
   static const Color border = neutralVariant50;
   static const Color divider = neutralVariant50;
+
+  static const LinearGradient lightBackgroundGradient = LinearGradient(
+    colors: [
+      Color(0xFF0C1D4D),
+      Color(0xFF214ECC),
+    ],
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+  );
+  static const LinearGradient darkBackgroundGradient = LinearGradient(
+    colors: [
+      Color(0xFF000000),
+      Color(0xFF292929),
+    ],
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+  );
 }

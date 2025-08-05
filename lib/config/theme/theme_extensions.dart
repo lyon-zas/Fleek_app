@@ -34,6 +34,11 @@ extension ThemeExtensions on BuildContext {
   Color getOutlineWithOpacity(double opacity) {
     return colorScheme.outline.withValues(alpha: opacity);
   }
+
+  /// Get the current background gradient
+  LinearGradient get backgroundGradient => isDarkMode
+      ? AppColors.darkBackgroundGradient
+      : AppColors.lightBackgroundGradient;
 }
 
 /// Extension for Color to add Material 3 design system utilities

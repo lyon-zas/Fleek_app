@@ -3,5 +3,29 @@
     "counterAppBarTitle": "Contador",
     "@counterAppBarTitle": {
         "description": "Texto mostrado en la AppBar de la página del contador"
+    },
+    "timeSheetAppBarTitle": "Hojas de tiempo",
+    "oddo": "Odoo",
+    "favourites": "Favoritos",
+    "local": "Local",
+    "noLocalTimesheets": "No tienes hojas de tiempo locales",
+    "@noLocalTimesheets": {
+        "description": "Mensaje mostrado cuando el usuario no tiene hojas de tiempo locales"
+    },
+    "createTimerToBegin": "Crea un temporizador para comenzar a rastrear el tiempo",
+    "@createTimerToBegin": {
+        "description": "Mensaje que anima al usuario a crear un temporizador para comenzar a rastrear el tiempo"
+    },
+    "noOdooTimesheets": "No tienes hojas de tiempo de Odoo",
+    "@noOdooTimesheets": {
+        "description": "Mensaje mostrado cuando el usuario no tiene hojas de tiempo de Odoo"
+    },
+    "synchronizeWithOdoo": "Sincroniza con Odoo para comenzar",
+    "@synchronizeWithOdoo": {
+        "description": "Mensaje que anima al usuario a sincronizar con Odoo"
+    },
+    "getStarted": "Comenzar",
+    "@getStarted": {
+        "description": "Texto del botón para comenzar con la aplicación"
     }
 }
