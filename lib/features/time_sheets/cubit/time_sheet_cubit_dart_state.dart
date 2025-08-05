@@ -14,3 +14,11 @@ class TimeSheetTabChanged extends TimeSheetCubitDartState {
   @override
   List<Object> get props => [tabIndex];
 }
+
+class TimeSheetRouteChanged extends TimeSheetCubitDartState {
+  const TimeSheetRouteChanged(this.route);
+  final String route;
+
+  @override
+  List<Object> get props => [route];
+}

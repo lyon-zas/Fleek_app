@@ -1,12 +1,15 @@
 import 'package:fleek/app/core/contants/utils/app_buttons/app_buttons.dart';
 import 'package:fleek/app/core/contants/utils/app_padding.dart';
 import 'package:fleek/app/core/contants/utils/sizes.dart';
+import 'package:fleek/app/router/routes.dart';
 import 'package:fleek/config/app_text_styles/app_text_styles.dart';
 import 'package:fleek/config/theme/theme_extensions.dart';
+import 'package:fleek/features/time_sheets/cubit/time_sheet_cubit_dart_cubit.dart';
 import 'package:fleek/features/timer/cubit/timer_cubit.dart';
 import 'package:fleek/features/timer/models/models.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 
 class CreateTimerPage extends StatefulWidget {
   const CreateTimerPage({super.key});
@@ -55,86 +58,92 @@ class _CreateTimerPageState extends State<CreateTimerPage> {
             color: context.colorScheme.onSurface,
           ),
         ),
-        body: BlocBuilder<TimerCubit, TimerState>(
-          builder: (context, state) {
-            return Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                // Project Dropdown
-                _buildDropdownField(
-                  label: 'Project',
-                  value: selectedProjectId,
-                  items: state.projects.map((project) {
-                    return DropdownMenuItem<String>(
-                      value: project.id,
-                      child: Text(
-                        project.name,
-                        style: AppTextStyles.bodyLarge.copyWith(
-                          color: context.colorScheme.onSurface,
-                        ),
-                      ),
-                    );
-                  }).toList(),
-                  onChanged: (value) {
-                    setState(() {
-                      selectedProjectId = value;
-                      selectedTaskId = null; // Reset task when project changes
-                    });
-                  },
-                ),
-                gapH8,
+        body: SafeArea(
+          child: BlocBuilder<TimerCubit, TimerState>(
+            builder: (context, state) {
+              return Padding(
+                padding: pad(both: 16),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    // Project Dropdown
+                    _buildDropdownField(
+                      label: 'Project',
+                      value: selectedProjectId,
+                      items: state.projects.map((project) {
+                        return DropdownMenuItem<String>(
+                          value: project.id,
+                          child: Text(
+                            project.name,
+                            style: AppTextStyles.bodyLarge.copyWith(
+                              color: context.colorScheme.onSurface,
+                            ),
+                          ),
+                        );
+                      }).toList(),
+                      onChanged: (value) {
+                        setState(() {
+                          selectedProjectId = value;
+                          selectedTaskId =
+                              null; // Reset task when project changes
+                        });
+                      },
+                    ),
+                    gapH8,
 
-                // Task Dropdown
-                _buildDropdownField(
-                  label: 'Task',
-                  value: selectedTaskId,
-                  items: selectedProjectId != null
-                      ? state.tasks
-                            .where(
-                              (task) => task.projectId == selectedProjectId,
-                            )
-                            .map((task) {
-                              return DropdownMenuItem<String>(
-                                value: task.id,
-                                child: Text(
-                                  task.name,
-                                  style: AppTextStyles.bodyLarge.copyWith(
-                                    color: context.colorScheme.onSurface,
-                                  ),
-                                ),
-                              );
-                            })
-                            .toList()
-                      : [],
-                  onChanged: (value) {
-                    setState(() {
-                      selectedTaskId = value;
-                    });
-                  },
-                ),
-                gapH8,
+                    // Task Dropdown
+                    _buildDropdownField(
+                      label: 'Task',
+                      value: selectedTaskId,
+                      items: selectedProjectId != null
+                          ? state.tasks
+                                .where(
+                                  (task) => task.projectId == selectedProjectId,
+                                )
+                                .map((task) {
+                                  return DropdownMenuItem<String>(
+                                    value: task.id,
+                                    child: Text(
+                                      task.name,
+                                      style: AppTextStyles.bodyLarge.copyWith(
+                                        color: context.colorScheme.onSurface,
+                                      ),
+                                    ),
+                                  );
+                                })
+                                .toList()
+                          : [],
+                      onChanged: (value) {
+                        setState(() {
+                          selectedTaskId = value;
+                        });
+                      },
+                    ),
+                    gapH8,
 
-                // Description Field
-                _buildTextField(
-                  label: 'Description',
-                  controller: _descriptionController,
-                  maxLines: 3,
-                ),
-                gapH8,
+                    // Description Field
+                    _buildTextField(
+                      label: 'Description',
+                      controller: _descriptionController,
+                      maxLines: 3,
+                    ),
+                    gapH8,
 
-                // Make Favorite Checkbox
-                _buildFavoriteCheckbox(),
-                gapH32,
+                    // Make Favorite Checkbox
+                    _buildFavoriteCheckbox(),
+                    gapH32,
 
-                const Spacer(),
-                AppButton.primaryBtn(
-                  label: 'Create Timer',
-                  onTap: _createTimer,
-                  context: context,
+                    const Spacer(),
+                    AppButton.primaryBtn(
+                      label: 'Create Timer',
+                      onTap: _createTimer,
+                      context: context,
+                    ),
+                  ],
                 ),
-              ],
-            );
-          },
+              );
+            },
+          ),
         ),
       ),
     );
@@ -258,7 +267,8 @@ class _CreateTimerPageState extends State<CreateTimerPage> {
 
     context.read<TimerCubit>().addTimer(timer);
 
-    // Navigate back
-    Navigator.of(context).pop();
+    // Navigate back to home
+    context.read<TimeSheetCubitDartCubit>().setCurrentRoute(AppRoutes.home);
+    context.go(AppRoutes.home);
   }
 }

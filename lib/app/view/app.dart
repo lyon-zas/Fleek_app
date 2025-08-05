@@ -1,5 +1,6 @@
 import 'package:fleek/app/router/app_router.dart';
 import 'package:fleek/config/theme/app_theme.dart';
+import 'package:fleek/features/time_sheets/cubit/time_sheet_cubit_dart_cubit.dart';
 import 'package:fleek/features/timer/cubit/timer_cubit.dart';
 import 'package:fleek/l10n/l10n.dart';
 import 'package:flutter/material.dart';
@@ -15,6 +16,9 @@ class App extends StatelessWidget {
       providers: [
         BlocProvider<TimerCubit>(
           create: (context) => TimerCubit(),
+        ),
+        BlocProvider<TimeSheetCubitDartCubit>(
+          create: (context) => TimeSheetCubitDartCubit(),
         ),
       ],
       child: ScreenUtilInit(

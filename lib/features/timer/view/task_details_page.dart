@@ -1,4 +1,6 @@
+import 'package:fleek/app/core/contants/utils/app_padding.dart';
 import 'package:fleek/config/theme/app_colors.dart';
+import 'package:fleek/config/theme/theme_extensions.dart';
 import 'package:fleek/features/timer/cubit/timer_cubit.dart';
 import 'package:fleek/features/timer/models/models.dart';
 import 'package:fleek/features/timer/view/widgets/timer_list_item.dart';
@@ -6,9 +8,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class TaskDetailsPage extends StatefulWidget {
-
   const TaskDetailsPage({
-    required this.taskId, super.key,
+    required this.taskId,
+    super.key,
   });
   final String taskId;
 
@@ -50,23 +52,30 @@ class _TaskDetailsPageState extends State<TaskDetailsPage>
             .where((t) => t.taskId == widget.taskId)
             .toList();
 
-        return Scaffold(
-          appBar: AppBar(
-            title: Text(task.name),
-            bottom: TabBar(
+        return Container(
+          decoration: BoxDecoration(
+            gradient: context.backgroundGradient,
+          ),
+          child: Scaffold(
+            backgroundColor: Colors.transparent,
+            appBar: AppBar(
+              title: Text(task.name),
+              backgroundColor: Colors.transparent,
+              bottom: TabBar(
+                controller: _tabController,
+                tabs: const [
+                  Tab(text: 'Timesheets'),
+                  Tab(text: 'Details'),
+                ],
+              ),
+            ),
+            body: TabBarView(
               controller: _tabController,
-              tabs: const [
-                Tab(text: 'Details'),
-                Tab(text: 'Timesheets'),
+              children: [
+                _buildTimesheetsTab(context, taskTimers),
+                _buildDetailsTab(context, task),
               ],
             ),
-          ),
-          body: TabBarView(
-            controller: _tabController,
-            children: [
-              _buildDetailsTab(context, task),
-              _buildTimesheetsTab(context, taskTimers),
-            ],
           ),
         );
       },
@@ -79,9 +88,13 @@ class _TaskDetailsPageState extends State<TaskDetailsPage>
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Card(
+          Container(
+            decoration: BoxDecoration(
+              color: AppColors.surface.withValues(alpha: 0.08),
+              borderRadius: BorderRadius.circular(16),
+            ),
             child: Padding(
-              padding: const EdgeInsets.all(16),
+              padding: pad(both: 16),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -99,6 +112,29 @@ class _TaskDetailsPageState extends State<TaskDetailsPage>
                   if (task.assignedTo != null)
                     _buildDetailRow('Assigned to', task.assignedTo!),
                   _buildDetailRow('Created', _formatDate(task.createdAt)),
+                ],
+              ),
+            ),
+          ),
+
+          Container(
+            decoration: BoxDecoration(
+              color: AppColors.surface.withValues(alpha: 0.08),
+              borderRadius: BorderRadius.circular(16),
+            ),
+            child: Padding(
+              padding: pad(both: 16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'Description',
+                    style: context.textTheme.bodyMedium,
+                  ),
+                  Text(
+                    task.description ?? '',
+                    style: context.textTheme.bodyMedium,
+                  ),
                 ],
               ),
             ),

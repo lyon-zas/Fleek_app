@@ -41,7 +41,7 @@ class TimeSheetView extends StatelessWidget {
       builder: (context, state) {
         final currentTabIndex = state is TimeSheetTabChanged
             ? state.tabIndex
-            : 0;
+            : 1;
 
         return DefaultTabController(
           length: tabs.length,
@@ -73,9 +73,7 @@ class TimeSheetView extends StatelessWidget {
                         padding: const EdgeInsets.only(right: 16),
                         child: GestureDetector(
                           onTap: () {
-                            GoRouter.of(context).push(
-                              AppRoutes.createTimer,
-                            );
+                            context.push(AppRoutes.createTimer);
                           },
                           child: Container(
                             width: 48,

@@ -1,14 +1,33 @@
 import 'dart:async' as async;
-import 'package:bloc/bloc.dart';
+
 import 'package:equatable/equatable.dart';
 import 'package:fleek/features/timer/models/models.dart';
+import 'package:hydrated_bloc/hydrated_bloc.dart';
 
 part 'timer_state.dart';
 
-class TimerCubit extends Cubit<TimerState> {
+class TimerCubit extends HydratedCubit<TimerState> {
   TimerCubit() : super(const TimerState()) {
     // Initialize sample data once when cubit is created
     _initializeSampleData();
+  }
+
+  @override
+  TimerState? fromJson(Map<String, dynamic> json) {
+    try {
+      return TimerState.fromJson(json);
+    } on Exception catch (_) {
+      return const TimerState();
+    }
+  }
+
+  @override
+  Map<String, dynamic>? toJson(TimerState state) {
+    try {
+      return state.toJson();
+    } on Exception catch (_) {
+      return null;
+    }
   }
 
   async.Timer? _timerTicker;
@@ -57,20 +76,20 @@ class TimerCubit extends Cubit<TimerState> {
     addTask(task3);
 
     // Add sample timers
-    final timer1 = Timer.create(
-      description: 'Working on iOS deployment',
-      projectId: project1.id,
-      taskId: task1.id,
-      isFavorite: true,
-    );
-    final timer2 = Timer.create(
-      description: 'API integration session',
-      projectId: project1.id,
-      taskId: task2.id,
-    );
+    // final timer1 = Timer.create(
+    //   description: 'Working on iOS deployment',
+    //   projectId: project1.id,
+    //   taskId: task1.id,
+    //   isFavorite: true,
+    // );
+    // final timer2 = Timer.create(
+    //   description: 'API integration session',
+    //   projectId: project1.id,
+    //   taskId: task2.id,
+    // );
 
-    addTimer(timer1);
-    addTimer(timer2);
+    // addTimer(timer1);
+    // addTimer(timer2);
   }
 
   // Timer Management
