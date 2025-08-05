@@ -277,13 +277,13 @@ Text(context.l10n.newString)
 ### **Build Commands**
 ```bash
 # Android APK
-flutter build apk --flavor production
+flutter build apk --flavor production --flavor development --target lib/main_development.dart
 
 # iOS
-flutter build ios --flavor production
+flutter build ios --flavor production --flavor development --target lib/main_development.dart
 
 # Web
-flutter build web --flavor production
+flutter build web --flavor production --flavor development --target lib/main_development.dart
 ```
 
 ## 🤝 Contributing

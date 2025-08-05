@@ -11,9 +11,17 @@ class TimeSheetCubitDartCubit extends HydratedCubit<TimeSheetCubitDartState> {
     try {
       final type = json['type'] as String?;
       if (type == 'tab') {
-        return TimeSheetTabChanged(json['tabIndex'] as int);
+        final tabIndex = json['tabIndex'];
+        if (tabIndex is int) {
+          return TimeSheetTabChanged(tabIndex);
+        }
+        return const TimeSheetTabChanged(1);
       } else if (type == 'route') {
-        return TimeSheetRouteChanged(json['route'] as String);
+        final route = json['route'];
+        if (route is String) {
+          return TimeSheetRouteChanged(route);
+        }
+        return const TimeSheetTabChanged(1);
       }
       return const TimeSheetTabChanged(1);
     } on Exception catch (_) {
