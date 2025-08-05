@@ -1,13 +1,15 @@
+import 'dart:async';
+
 import 'package:equatable/equatable.dart';
 import 'package:uuid/uuid.dart';
 
 class Task extends Equatable {
-
   const Task({
     required this.id,
     required this.name,
     required this.projectId,
     required this.createdAt,
+    this.timers = const [],
     this.description,
     this.deadline,
     this.assignedTo,
@@ -19,6 +21,7 @@ class Task extends Equatable {
     String? description,
     DateTime? deadline,
     String? assignedTo,
+    List<Timer> timers = const [],
   }) {
     return Task(
       id: const Uuid().v4(),
@@ -28,6 +31,7 @@ class Task extends Equatable {
       deadline: deadline,
       assignedTo: assignedTo,
       createdAt: DateTime.now(),
+      timers: timers,
     );
   }
 
@@ -49,6 +53,7 @@ class Task extends Equatable {
   final String? description;
   final String projectId;
   final DateTime? deadline;
+  final List<Timer> timers;
   final String? assignedTo;
   final DateTime createdAt;
 

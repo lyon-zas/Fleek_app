@@ -3,6 +3,8 @@ import 'package:fleek/app/router/routes.dart';
 import 'package:fleek/config/app_text_styles/app_text_styles.dart';
 import 'package:fleek/config/theme/theme_extensions.dart';
 import 'package:fleek/features/time_sheets/cubit/time_sheet_cubit_dart_cubit.dart';
+import 'package:fleek/features/time_sheets/widgets/empty_favourites.dart';
+import 'package:fleek/features/time_sheets/widgets/empty_local.dart';
 import 'package:fleek/features/timer/timer.dart';
 import 'package:fleek/l10n/l10n.dart';
 import 'package:flutter/material.dart';
@@ -32,9 +34,9 @@ class TimeSheetView extends StatelessWidget {
     ];
 
     final tabViews = <Widget>[
-      Center(child: Text(l10n.favourites)),
+      const EmptyFavourites(),
       const TimerListPage(),
-      Center(child: Text(l10n.local)),
+      const EmptyLocal(),
     ];
 
     return BlocBuilder<TimeSheetCubitDartCubit, TimeSheetCubitDartState>(

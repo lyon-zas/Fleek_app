@@ -5,7 +5,6 @@ import 'package:fleek/app/router/routes.dart';
 import 'package:fleek/config/app_text_styles/app_text_styles.dart';
 import 'package:fleek/config/theme/app_colors.dart';
 import 'package:fleek/config/theme/theme_extensions.dart';
-import 'package:fleek/features/time_sheets/cubit/time_sheet_cubit_dart_cubit.dart';
 import 'package:fleek/features/timer/cubit/timer_cubit.dart';
 import 'package:fleek/features/timer/models/models.dart';
 import 'package:flutter/material.dart';
@@ -28,8 +27,7 @@ class TimerListItem extends StatelessWidget {
         return GestureDetector(
           onTap: () {
             final route = '${AppRoutes.taskDetails}/${task.id}';
-            context.read<TimeSheetCubitDartCubit>().setCurrentRoute(route);
-            context.go(route);
+            context.push(route);
           },
           child: Container(
             decoration: BoxDecoration(

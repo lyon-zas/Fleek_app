@@ -15,6 +15,14 @@ import 'package:vector_graphics/vector_graphics.dart' as _vg;
 class $AssetsIconsGen {
   const $AssetsIconsGen();
 
+  /// File path: assets/icons/empty_favourites_ic.svg
+  SvgGenImage get emptyFavouritesIc =>
+      const SvgGenImage('assets/icons/empty_favourites_ic.svg');
+
+  /// File path: assets/icons/empty_local_ic.svg
+  SvgGenImage get emptyLocalIc =>
+      const SvgGenImage('assets/icons/empty_local_ic.svg');
+
   /// File path: assets/icons/oddo_ic.svg
   SvgGenImage get oddoIc => const SvgGenImage('assets/icons/oddo_ic.svg');
 
@@ -34,6 +42,8 @@ class $AssetsIconsGen {
 
   /// List of all assets
   List<SvgGenImage> get values => [
+    emptyFavouritesIc,
+    emptyLocalIc,
     oddoIc,
     starIc,
     starOutlined,

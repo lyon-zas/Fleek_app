@@ -1,9 +1,10 @@
 import 'package:fleek/app/core/contants/utils/app_padding.dart';
-import 'package:fleek/config/theme/app_colors.dart';
+import 'package:fleek/app/core/contants/utils/sizes.dart';
+import 'package:fleek/config/app_text_styles/app_text_styles.dart';
 import 'package:fleek/config/theme/theme_extensions.dart';
 import 'package:fleek/features/timer/cubit/timer_cubit.dart';
 import 'package:fleek/features/timer/models/models.dart';
-import 'package:fleek/features/timer/view/widgets/timer_list_item.dart';
+import 'package:fleek/features/timer/view/widgets/collapsible_timer_item.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -63,6 +64,17 @@ class _TaskDetailsPageState extends State<TaskDetailsPage>
               backgroundColor: Colors.transparent,
               bottom: TabBar(
                 controller: _tabController,
+                padding: pad(horiz: 16),
+                labelStyle: context.textTheme.labelLarge,
+                indicatorColor: context.colorScheme.surface,
+                indicatorSize: TabBarIndicatorSize.tab,
+                indicatorPadding: pad(horiz: 30),
+                dividerColor: context.colorScheme.outline.withValues(
+                  alpha: 0.16,
+                ),
+                dividerHeight: 2,
+                unselectedLabelStyle: context.textTheme.labelLarge,
+                unselectedLabelColor: context.colorScheme.onSurface,
                 tabs: const [
                   Tab(text: 'Timesheets'),
                   Tab(text: 'Details'),
@@ -90,7 +102,7 @@ class _TaskDetailsPageState extends State<TaskDetailsPage>
         children: [
           Container(
             decoration: BoxDecoration(
-              color: AppColors.surface.withValues(alpha: 0.08),
+              color: context.colorScheme.surface.withValues(alpha: 0.08),
               borderRadius: BorderRadius.circular(16),
             ),
             child: Padding(
@@ -99,27 +111,47 @@ class _TaskDetailsPageState extends State<TaskDetailsPage>
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'Task Details',
-                    style: Theme.of(context).textTheme.titleLarge,
+                    'Project',
+                    style: AppTextStyles.bodySmall,
                   ),
-                  const SizedBox(height: 16),
-                  _buildDetailRow('Name', task.name),
-                  if (task.description != null)
-                    _buildDetailRow('Description', task.description!),
-                  _buildDetailRow('Project', task.projectId),
+                  gapH4,
+                  Row(
+                    children: [
+                      Container(
+                        width: 2,
+                        height: 24,
+                        decoration: BoxDecoration(
+                          color: const Color(0xFFFFC629),
+                          borderRadius: BorderRadius.circular(8),
+                        ),
+                      ),
+                      gapW8,
+
+                      // Project and task information
+                      Expanded(
+                        child: Text(
+                          context.read<TimerCubit>().getProjectName(
+                            task.projectId,
+                          ),
+                          style: AppTextStyles.titleMedium,
+                        ),
+                      ),
+                    ],
+                  ),
+                  gapH16,
                   if (task.deadline != null)
-                    _buildDetailRow('Deadline', _formatDate(task.deadline!)),
+                    _buildDetailColumn('Deadline', _formatDate(task.deadline!)),
                   if (task.assignedTo != null)
-                    _buildDetailRow('Assigned to', task.assignedTo!),
-                  _buildDetailRow('Created', _formatDate(task.createdAt)),
+                    _buildDetailColumn('Assigned to', task.assignedTo!),
                 ],
               ),
             ),
           ),
-
+          gapH8,
           Container(
+            width: double.infinity,
             decoration: BoxDecoration(
-              color: AppColors.surface.withValues(alpha: 0.08),
+              color: context.colorScheme.surface.withValues(alpha: 0.08),
               borderRadius: BorderRadius.circular(16),
             ),
             child: Padding(
@@ -133,7 +165,7 @@ class _TaskDetailsPageState extends State<TaskDetailsPage>
                   ),
                   Text(
                     task.description ?? '',
-                    style: context.textTheme.bodyMedium,
+                    style: context.textTheme.titleSmall,
                   ),
                 ],
               ),
@@ -146,13 +178,31 @@ class _TaskDetailsPageState extends State<TaskDetailsPage>
 
   Widget _buildTimesheetsTab(BuildContext context, List<Timer> timers) {
     if (timers.isEmpty) {
-      return const Center(
-        child: Text(
-          'No timers for this task yet.',
-          style: TextStyle(
-            fontSize: 16,
-            color: AppColors.textSecondary,
-          ),
+      return Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(
+              Icons.timer_outlined,
+              size: 48,
+              color: context.colorScheme.onSurfaceVariant,
+            ),
+            gapH16,
+            Text(
+              'No timers for this task yet.',
+              style: AppTextStyles.bodyLarge.copyWith(
+                color: context.colorScheme.onSurfaceVariant,
+              ),
+            ),
+            gapH8,
+            Text(
+              'Create a timer to start tracking time for this task.',
+              style: AppTextStyles.bodyMedium.copyWith(
+                color: context.colorScheme.onSurfaceVariant,
+              ),
+              textAlign: TextAlign.center,
+            ),
+          ],
         ),
       );
     }
@@ -164,36 +214,20 @@ class _TaskDetailsPageState extends State<TaskDetailsPage>
         final timer = timers[index];
         return Padding(
           padding: const EdgeInsets.only(bottom: 12),
-          child: TimerListItem(timer: timer),
+          child: CollapsibleTimerItem(timer: timer),
         );
       },
     );
   }
 
-  Widget _buildDetailRow(String label, String value) {
+  Widget _buildDetailColumn(String label, String value) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 8),
-      child: Row(
+      child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          SizedBox(
-            width: 100,
-            child: Text(
-              label,
-              style: const TextStyle(
-                fontWeight: FontWeight.w500,
-                color: AppColors.textSecondary,
-              ),
-            ),
-          ),
-          Expanded(
-            child: Text(
-              value,
-              style: const TextStyle(
-                color: AppColors.textPrimary,
-              ),
-            ),
-          ),
+          Text(label, style: AppTextStyles.bodySmall),
+          Text(value, style: AppTextStyles.titleMedium),
         ],
       ),
     );

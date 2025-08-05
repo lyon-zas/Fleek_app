@@ -26,7 +26,7 @@ class App extends StatelessWidget {
         minTextAdapt: true,
         child: MaterialApp.router(
           routerConfig: AppRouter.router,
-          title: 'Fleek Timer',
+          title: 'Fleek',
           theme: AppTheme.lightTheme,
           darkTheme: AppTheme.darkTheme,
           localizationsDelegates: AppLocalizations.localizationsDelegates,

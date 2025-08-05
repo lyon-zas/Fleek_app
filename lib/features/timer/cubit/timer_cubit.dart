@@ -1,5 +1,5 @@
 import 'dart:async' as async;
-
+import 'dart:developer';
 import 'package:equatable/equatable.dart';
 import 'package:fleek/features/timer/models/models.dart';
 import 'package:hydrated_bloc/hydrated_bloc.dart';
@@ -8,15 +8,31 @@ part 'timer_state.dart';
 
 class TimerCubit extends HydratedCubit<TimerState> {
   TimerCubit() : super(const TimerState()) {
-    // Initialize sample data once when cubit is created
-    _initializeSampleData();
+    // Only initialize sample data if the state is empty (no persisted data)
+    if (state.timers.isEmpty && state.tasks.isEmpty && state.projects.isEmpty) {
+      log('TimerCubit: State is empty, initializing sample data...');
+      _initializeSampleData();
+    } else {
+      log(
+        'State has existing data, skipping sample data initialization',
+      );
+      log(
+        ' Existing data - Projects: Timers: ${state.timers.length}',
+      );
+    }
   }
 
   @override
   TimerState? fromJson(Map<String, dynamic> json) {
     try {
-      return TimerState.fromJson(json);
-    } on Exception catch (_) {
+      log('TimerCubit: Loading state from JSON: ${json.keys}');
+      final state = TimerState.fromJson(json);
+      log(
+        'TimerCubit: Loaded state - Projects: ${state.projects.length}',
+      );
+      return state;
+    } on Exception catch (e) {
+      log('TimerCubit: Error loading state from JSON: $e');
       return const TimerState();
     }
   }
@@ -25,7 +41,8 @@ class TimerCubit extends HydratedCubit<TimerState> {
   Map<String, dynamic>? toJson(TimerState state) {
     try {
       return state.toJson();
-    } on Exception catch (_) {
+    } on Exception catch (e) {
+      log('TimerCubit: Error saving state to JSON: $e');
       return null;
     }
   }
@@ -33,6 +50,8 @@ class TimerCubit extends HydratedCubit<TimerState> {
   async.Timer? _timerTicker;
 
   void _initializeSampleData() {
+    log('TimerCubit: Initializing sample data...');
+
     // Add sample projects
     final project1 = Project.create(
       name: 'SO056 - Booqio V2',
@@ -45,6 +64,7 @@ class TimerCubit extends HydratedCubit<TimerState> {
       color: '#2196F3',
     );
 
+    // Add projects (duplicate prevention is handled in addProject method)
     addProject(project1);
     addProject(project2);
 
@@ -71,25 +91,12 @@ class TimerCubit extends HydratedCubit<TimerState> {
       assignedTo: 'Mike Johnson',
     );
 
+    // Add tasks (duplicate prevention is handled in addTask method)
     addTask(task1);
     addTask(task2);
     addTask(task3);
 
-    // Add sample timers
-    // final timer1 = Timer.create(
-    //   description: 'Working on iOS deployment',
-    //   projectId: project1.id,
-    //   taskId: task1.id,
-    //   isFavorite: true,
-    // );
-    // final timer2 = Timer.create(
-    //   description: 'API integration session',
-    //   projectId: project1.id,
-    //   taskId: task2.id,
-    // );
-
-    // addTimer(timer1);
-    // addTimer(timer2);
+    log('TimerCubit: Sample data initialization completed');
   }
 
   // Timer Management
@@ -190,8 +197,20 @@ class TimerCubit extends HydratedCubit<TimerState> {
 
   // Timer CRUD Operations
   void addTimer(Timer timer) {
+    // Prevent adding a timer with a duplicate id
+    final existingTimerIds = state.timers.map((t) => t.id).toSet();
+    if (existingTimerIds.contains(timer.id)) {
+      log(
+        'TimerCubit: Timer with ID ${timer.id} already exists, skipping...',
+      );
+      return;
+    }
+    log('TimerCubit: Adding timer - ${timer.description}');
+    log('TimerCubit: Current timers count before: ${state.timers.length}');
     final updatedTimers = [...state.timers, timer];
+    log('TimerCubit: Updated timers count: ${updatedTimers.length}');
     emit(state.copyWith(timers: updatedTimers));
+    log('TimerCubit: State emitted with ${state.timers.length} timers');
   }
 
   void updateTimer(Timer timer) {
@@ -209,8 +228,14 @@ class TimerCubit extends HydratedCubit<TimerState> {
   // Project Management
   void addProject(Project project) {
     // Prevent adding a project with a duplicate id
-    final exists = state.projects.any((p) => p.id == project.id);
-    if (exists) return;
+    final existingProjectIds = state.projects.map((p) => p.id).toSet();
+    if (existingProjectIds.contains(project.id)) {
+      log(
+        'TimerCubit: Project with ID ${project.id} already exists, skipping...',
+      );
+      return;
+    }
+    log('TimerCubit: Adding project - ${project.name}');
     final updatedProjects = [...state.projects, project];
     emit(state.copyWith(projects: updatedProjects));
   }
@@ -232,8 +257,12 @@ class TimerCubit extends HydratedCubit<TimerState> {
   // Task Management
   void addTask(Task task) {
     // Prevent adding a task with a duplicate id
-    final exists = state.tasks.any((t) => t.id == task.id);
-    if (exists) return;
+    final existingTaskIds = state.tasks.map((t) => t.id).toSet();
+    if (existingTaskIds.contains(task.id)) {
+      log('TimerCubit: Task with ID ${task.id} already exists, skipping...');
+      return;
+    }
+    log('TimerCubit: Adding task - ${task.name}');
     final updatedTasks = [...state.tasks, task];
     emit(state.copyWith(tasks: updatedTasks));
   }
@@ -262,6 +291,11 @@ class TimerCubit extends HydratedCubit<TimerState> {
 
   List<Timer> getTimersForTask(String taskId) =>
       state.timers.where((t) => t.taskId == taskId).toList();
+
+  String getProjectName(String projectId) {
+    final project = state.projects.firstWhere((p) => p.id == projectId);
+    return project.name;
+  }
 
   // Clear all data (useful for testing or resetting)
   void clearAllData() {
