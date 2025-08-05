@@ -10,10 +10,7 @@ class TimerListPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (context) => TimerCubit()..addSampleData(),
-      child: const TimerListView(),
-    );
+    return const TimerListView();
   }
 }
 

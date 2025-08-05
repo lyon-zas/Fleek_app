@@ -6,9 +6,72 @@ import 'package:fleek/features/timer/models/models.dart';
 part 'timer_state.dart';
 
 class TimerCubit extends Cubit<TimerState> {
-  TimerCubit() : super(const TimerState());
+  TimerCubit() : super(const TimerState()) {
+    // Initialize sample data once when cubit is created
+    _initializeSampleData();
+  }
 
   async.Timer? _timerTicker;
+
+  void _initializeSampleData() {
+    // Add sample projects
+    final project1 = Project.create(
+      name: 'SO056 - Booqio V2',
+      description: 'Booqio V2 mobile application',
+      color: '#FFC629',
+    );
+    final project2 = Project.create(
+      name: 'Website Redesign',
+      description: 'Company website redesign project',
+      color: '#2196F3',
+    );
+
+    addProject(project1);
+    addProject(project2);
+
+    // Add sample tasks
+    final task1 = Task.create(
+      name: 'iOS app deployment',
+      description: 'Deploy iOS app to App Store',
+      projectId: project1.id,
+      deadline: DateTime.now().add(const Duration(days: 7)),
+      assignedTo: 'John Doe',
+    );
+    final task2 = Task.create(
+      name: 'API Integration',
+      description: 'Integrate REST API endpoints',
+      projectId: project1.id,
+      deadline: DateTime.now().add(const Duration(days: 14)),
+      assignedTo: 'Jane Smith',
+    );
+    final task3 = Task.create(
+      name: 'Homepage Design',
+      description: 'Design new homepage layout',
+      projectId: project2.id,
+      deadline: DateTime.now().add(const Duration(days: 10)),
+      assignedTo: 'Mike Johnson',
+    );
+
+    addTask(task1);
+    addTask(task2);
+    addTask(task3);
+
+    // Add sample timers
+    final timer1 = Timer.create(
+      description: 'Working on iOS deployment',
+      projectId: project1.id,
+      taskId: task1.id,
+      isFavorite: true,
+    );
+    final timer2 = Timer.create(
+      description: 'API integration session',
+      projectId: project1.id,
+      taskId: task2.id,
+    );
+
+    addTimer(timer1);
+    addTimer(timer2);
+  }
 
   // Timer Management
   void startTimer(String timerId) {
@@ -181,65 +244,9 @@ class TimerCubit extends Cubit<TimerState> {
   List<Timer> getTimersForTask(String taskId) =>
       state.timers.where((t) => t.taskId == taskId).toList();
 
-  // Sample data for testing
-  void addSampleData() {
-    // Add sample projects
-    final project1 = Project.create(
-      name: 'SO056 - Booqio V2',
-      description: 'Booqio V2 mobile application',
-      color: '#FFC629',
-    );
-    final project2 = Project.create(
-      name: 'Website Redesign',
-      description: 'Company website redesign project',
-      color: '#2196F3',
-    );
-
-    addProject(project1);
-    addProject(project2);
-
-    // Add sample tasks
-    final task1 = Task.create(
-      name: 'iOS app deployment',
-      description: 'Deploy iOS app to App Store',
-      projectId: project1.id,
-      deadline: DateTime.now().add(const Duration(days: 7)),
-      assignedTo: 'John Doe',
-    );
-    final task2 = Task.create(
-      name: 'API Integration',
-      description: 'Integrate REST API endpoints',
-      projectId: project1.id,
-      deadline: DateTime.now().add(const Duration(days: 14)),
-      assignedTo: 'Jane Smith',
-    );
-    final task3 = Task.create(
-      name: 'Homepage Design',
-      description: 'Design new homepage layout',
-      projectId: project2.id,
-      deadline: DateTime.now().add(const Duration(days: 10)),
-      assignedTo: 'Mike Johnson',
-    );
-
-    addTask(task1);
-    addTask(task2);
-    addTask(task3);
-
-    // Add sample timers
-    final timer1 = Timer.create(
-      description: 'Working on iOS deployment',
-      projectId: project1.id,
-      taskId: task1.id,
-      isFavorite: true,
-    );
-    final timer2 = Timer.create(
-      description: 'API integration session',
-      projectId: project1.id,
-      taskId: task2.id,
-    );
-
-    addTimer(timer1);
-    addTimer(timer2);
+  // Clear all data (useful for testing or resetting)
+  void clearAllData() {
+    emit(const TimerState());
   }
 
   @override

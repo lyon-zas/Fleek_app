@@ -36,7 +36,15 @@ class _TaskDetailsPageState extends State<TaskDetailsPage>
   Widget build(BuildContext context) {
     return BlocBuilder<TimerCubit, TimerState>(
       builder: (context, state) {
-        final task = state.tasks.firstWhere((t) => t.id == widget.taskId);
+        // Handle case when task is not found
+        final task = state.tasks.firstWhere(
+          (t) => t.id == widget.taskId,
+          orElse: () => Task.create(
+            name: 'Task not found',
+            description: 'This task could not be found',
+            projectId: 'unknown',
+          ),
+        );
 
         final taskTimers = state.timers
             .where((t) => t.taskId == widget.taskId)

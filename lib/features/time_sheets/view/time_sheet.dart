@@ -14,10 +14,7 @@ class TimeSheetPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (_) => TimeSheetCubitDartCubit(),
-      child: const TimeSheetView(),
-    );
+    return const TimeSheetView();
   }
 }
 

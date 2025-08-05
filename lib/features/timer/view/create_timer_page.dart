@@ -25,9 +25,6 @@ class _CreateTimerPageState extends State<CreateTimerPage> {
   void initState() {
     super.initState();
     // Add sample data when page loads
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      context.read<TimerCubit>().addSampleData();
-    });
   }
 
   @override
