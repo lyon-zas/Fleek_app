@@ -112,6 +112,100 @@ void main() {
       });
     });
 
+    group('Timer Status Transitions', () {
+      late Timer testTimer;
+      late Project testProject;
+      late Task testTask;
+
+      setUp(() {
+        testProject = Project.create(
+          name: 'Test Project',
+          description: 'Test Description',
+          color: '#FF0000',
+        );
+        testTask = Task.create(
+          name: 'Test Task',
+          description: 'Test Task Description',
+          projectId: testProject.id,
+        );
+        testTimer = Timer.create(
+          description: 'Test Timer',
+          projectId: testProject.id,
+          taskId: testTask.id,
+        );
+
+        timerCubit
+          ..addProject(testProject)
+          ..addTask(testTask)
+          ..addTimer(testTimer);
+      });
+
+      test('startTimer changes status to running', () {
+        timerCubit.startTimer(testTimer.id);
+        final timer = timerCubit.state.timers.firstWhere(
+          (t) => t.id == testTimer.id,
+        );
+        expect(timer.status, TimerStatus.running);
+        expect(timer.startedAt, isNotNull);
+      });
+
+      test('pauseTimer changes status to paused and updates total time', () {
+        // First start the timer
+        timerCubit..startTimer(testTimer.id)
+
+        // Then pause it
+        ..pauseTimer(testTimer.id);
+
+        final timer = timerCubit.state.timers.firstWhere(
+          (t) => t.id == testTimer.id,
+        );
+        expect(timer.status, TimerStatus.paused);
+        expect(timer.pausedAt, isNotNull);
+        // Note: totalTime might be 0 if paused immediately, which is valid
+        expect(timer.totalTime.inMilliseconds, greaterThanOrEqualTo(0));
+      });
+
+      test('stopTimer changes status to completed', () {
+        // First start the timer
+        timerCubit..startTimer(testTimer.id)
+
+        // Then stop it
+        ..stopTimer(testTimer.id);
+
+        final timer = timerCubit.state.timers.firstWhere(
+          (t) => t.id == testTimer.id,
+        );
+        expect(timer.status, TimerStatus.completed);
+        expect(timer.completedAt, isNotNull);
+      });
+
+      test('starting a timer pauses other running timers', () {
+        // Add another timer
+        final timer2 = Timer.create(
+          description: 'Test Timer 2',
+          projectId: testProject.id,
+          taskId: testTask.id,
+        );
+        timerCubit..addTimer(timer2)
+
+        // Start first timer
+        ..startTimer(testTimer.id)
+
+        // Start second timer (should pause first)
+        ..startTimer(timer2.id);
+
+        final timer1 = timerCubit.state.timers.firstWhere(
+          (t) => t.id == testTimer.id,
+        );
+        final timer2State = timerCubit.state.timers.firstWhere(
+          (t) => t.id == timer2.id,
+        );
+
+        expect(timer1.status, TimerStatus.paused);
+        expect(timer2State.status, TimerStatus.running);
+      });
+    });
+
     group('Project Operations', () {
       late Project testProject;
 
@@ -287,6 +381,68 @@ void main() {
         final projectName = timerCubit.getProjectName(testProject.id);
         expect(projectName, 'Test Project');
       });
+
+      test(
+        'getTasksForProject returns empty list for non-existent project',
+        () {
+          final tasks = timerCubit.getTasksForProject('non-existent-project');
+          expect(tasks, isEmpty);
+        },
+      );
+
+      test('getTimersForTask returns empty list for non-existent task', () {
+        final timers = timerCubit.getTimersForTask('non-existent-task');
+        expect(timers, isEmpty);
+      });
+    });
+
+    group('Data Management', () {
+      test('clearAllData resets state to initial', () {
+        // Add some data first
+        final project = Project.create(
+          name: 'Test Project',
+          description: 'Test Description',
+          color: '#FF0000',
+        );
+        final task = Task.create(
+          name: 'Test Task',
+          description: 'Test Task Description',
+          projectId: project.id,
+        );
+        final timer = Timer.create(
+          description: 'Test Timer',
+          projectId: project.id,
+          taskId: task.id,
+        );
+
+        timerCubit
+          ..addProject(project)
+          ..addTask(task)
+          ..addTimer(timer);
+
+        // Verify data was added
+        expect(
+          timerCubit.state.projects.length,
+          greaterThan(2),
+        ); // 2 sample + 1 added
+        expect(
+          timerCubit.state.tasks.length,
+          greaterThan(3),
+        ); // 3 sample + 1 added
+        expect(timerCubit.state.timers.length, 1);
+
+        // Clear all data
+        timerCubit.clearAllData();
+
+        // Verify state is reset
+        expect(timerCubit.state.projects, isEmpty);
+        expect(timerCubit.state.tasks, isEmpty);
+        expect(timerCubit.state.timers, isEmpty);
+      });
+
+      test('clearAllData method exists and can be called', () {
+        expect(timerCubit.clearAllData, isA<Function>());
+      });
     });
 
     group('Persistence', () {
@@ -349,6 +505,31 @@ void main() {
         expect(json!['timers'], isA<List<dynamic>>());
         // expect(json['timers'].length, 1);
       });
+
+      test('fromJson handles empty JSON gracefully', () {
+        final state = TimerCubit().fromJson({});
+        expect(state, isNotNull);
+        expect(state!.timers, isEmpty);
+        expect(state.tasks, isEmpty);
+        expect(state.projects, isEmpty);
+      });
+
+      test('fromJson handles malformed JSON gracefully', () {
+        final state = TimerCubit().fromJson({'invalid': 'data'});
+        expect(state, isNotNull);
+        expect(state!.timers, isEmpty);
+        expect(state.tasks, isEmpty);
+        expect(state.projects, isEmpty);
+      });
+
+      test('toJson handles empty state gracefully', () {
+        timerCubit.clearAllData();
+        final json = timerCubit.toJson(timerCubit.state);
+        expect(json, isNotNull);
+        expect(json!['timers'], isEmpty);
+        expect(json['tasks'], isEmpty);
+        expect(json['projects'], isEmpty);
+      });
     });
 
     group('Error Handling', () {
@@ -378,6 +559,42 @@ void main() {
           () => timerCubit.getProjectName('non-existent-id'),
           throwsA(isA<StateError>()),
         );
+      });
+
+      test('updateTimer with non-existent timer does not throw', () {
+        final nonExistentTimer = Timer.create(
+          description: 'Non-existent Timer',
+          projectId: 'project-id',
+          taskId: 'task-id',
+        );
+
+        // Should not throw, just not update anything
+        expect(() => timerCubit.updateTimer(nonExistentTimer), returnsNormally);
+      });
+
+      test('updateProject with non-existent project does not throw', () {
+        final nonExistentProject = Project.create(
+          name: 'Non-existent Project',
+          description: 'Test Description',
+          color: '#FF0000',
+        );
+
+        // Should not throw, just not update anything
+        expect(
+          () => timerCubit.updateProject(nonExistentProject),
+          returnsNormally,
+        );
+      });
+
+      test('updateTask with non-existent task does not throw', () {
+        final nonExistentTask = Task.create(
+          name: 'Non-existent Task',
+          description: 'Test Description',
+          projectId: 'project-id',
+        );
+
+        // Should not throw, just not update anything
+        expect(() => timerCubit.updateTask(nonExistentTask), returnsNormally);
       });
     });
 
@@ -435,6 +652,87 @@ void main() {
           timerCubit.state.timers.length,
           initialLength + 1,
         ); // Only one added
+      });
+    });
+
+    group('Edge Cases', () {
+      test('handles multiple rapid timer operations', () {
+        final project = Project.create(
+          name: 'Test Project',
+          description: 'Test Description',
+          color: '#FF0000',
+        );
+        final task = Task.create(
+          name: 'Test Task',
+          description: 'Test Task Description',
+          projectId: project.id,
+        );
+        final timer = Timer.create(
+          description: 'Test Timer',
+          projectId: project.id,
+          taskId: task.id,
+        );
+
+        timerCubit
+          ..addProject(project)
+          ..addTask(task)
+          ..addTimer(timer)
+
+        // Rapid operations
+        ..startTimer(timer.id)
+        ..pauseTimer(timer.id)
+        ..startTimer(timer.id)
+        ..stopTimer(timer.id);
+
+        final finalTimer = timerCubit.state.timers.firstWhere(
+          (t) => t.id == timer.id,
+        );
+        expect(finalTimer.status, TimerStatus.completed);
+      });
+
+      test('handles timer with very long description', () {
+        final longDescription = 'A' * 1000;
+        final project = Project.create(
+          name: 'Test Project',
+          description: 'Test Description',
+          color: '#FF0000',
+        );
+        final task = Task.create(
+          name: 'Test Task',
+          description: 'Test Task Description',
+          projectId: project.id,
+        );
+        final timer = Timer.create(
+          description: longDescription,
+          projectId: project.id,
+          taskId: task.id,
+        );
+
+        timerCubit
+          ..addProject(project)
+          ..addTask(task)
+          ..addTimer(timer);
+
+        final addedTimer = timerCubit.state.timers.firstWhere(
+          (t) => t.id == timer.id,
+        );
+        expect(addedTimer.description, longDescription);
+      });
+
+      test('handles project with special characters', () {
+        const specialName = r'Project with symbols @#$%^&*()';
+        final project = Project.create(
+          name: specialName,
+          description: 'Test Description',
+          color: '#FF0000',
+        );
+
+        timerCubit.addProject(project);
+
+        final addedProject = timerCubit.state.projects.firstWhere(
+          (p) => p.id == project.id,
+        );
+        expect(addedProject.name, specialName);
       });
     });
   });
