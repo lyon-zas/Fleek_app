@@ -177,7 +177,15 @@ class _TaskDetailsPageState extends State<TaskDetailsPage>
   }
 
   Widget _buildTimesheetsTab(BuildContext context, List<Timer> timers) {
-    if (timers.isEmpty) {
+    // Separate active and completed timers
+    final activeTimers = timers
+        .where((t) => t.status != TimerStatus.completed)
+        .toList();
+    final completedTimers = timers
+        .where((t) => t.status == TimerStatus.completed)
+        .toList();
+
+    if (activeTimers.isEmpty && completedTimers.isEmpty) {
       return Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -207,16 +215,29 @@ class _TaskDetailsPageState extends State<TaskDetailsPage>
       );
     }
 
-    return ListView.builder(
-      padding: const EdgeInsets.all(16),
-      itemCount: timers.length,
-      itemBuilder: (context, index) {
-        final timer = timers[index];
-        return Padding(
-          padding: const EdgeInsets.only(bottom: 12),
-          child: CollapsibleTimerItem(timer: timer),
-        );
-      },
+    return ListView(
+      padding: pad(horiz: 16),
+      children: [
+        gapH20,
+        // Active Timers Section
+        if (activeTimers.isNotEmpty) ...[
+          ...activeTimers.map(
+            (timer) => CollapsibleTimerItem(timer: timer),
+          ),
+        ],
+
+        // Completed Timers Section
+        if (completedTimers.isNotEmpty) ...[
+          Text('Completed Records', style: AppTextStyles.bodySmall),
+          gapH8,
+          ...completedTimers.map(
+            (timer) => Padding(
+              padding: const EdgeInsets.only(bottom: 12),
+              child: CollapsibleTimerItem(timer: timer),
+            ),
+          ),
+        ],
+      ],
     );
   }
 

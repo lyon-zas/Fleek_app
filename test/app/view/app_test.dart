@@ -1,12 +1,13 @@
-import 'package:fleek/app/app.dart';
-import 'package:fleek/features/counter/counter.dart';
+import 'package:fleek/features/time_sheets/view/time_sheet_page.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+import '../../helpers/helpers.dart';
 
 void main() {
   group('App', () {
-    testWidgets('renders CounterPage', (tester) async {
-      await tester.pumpWidget(const App());
-      expect(find.byType(CounterPage), findsOneWidget);
+    testWidgets('renders TimeSheetPage', (tester) async {
+      await tester.pumpAppWithRouter();
+      expect(find.byType(TimeSheetPage), findsOneWidget);
     });
   });
 }
