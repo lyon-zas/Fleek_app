@@ -7,7 +7,7 @@ sealed class TimeSheetCubitDartState extends Equatable {
   List<Object> get props => [];
 }
 
-class TimeSheetTabChanged extends TimeSheetCubitDartState { 
+class TimeSheetTabChanged extends TimeSheetCubitDartState {
   const TimeSheetTabChanged(this.tabIndex);
   final int tabIndex;
 

@@ -9,13 +9,13 @@ enum TimerStatus {
 }
 
 class Timer extends Equatable {
-
   const Timer({
     required this.id,
     required this.description,
     required this.projectId,
     required this.taskId,
-    required this.createdAt, this.isFavorite = false,
+    required this.createdAt,
+    this.isFavorite = false,
     this.startedAt,
     this.pausedAt,
     this.completedAt,
@@ -47,14 +47,14 @@ class Timer extends Equatable {
       taskId: json['taskId'] as String,
       isFavorite: json['isFavorite'] as bool? ?? false,
       createdAt: DateTime.parse(json['createdAt'] as String),
-      startedAt: json['startedAt'] != null 
-          ? DateTime.parse(json['startedAt'] as String) 
+      startedAt: json['startedAt'] != null
+          ? DateTime.parse(json['startedAt'] as String)
           : null,
-      pausedAt: json['pausedAt'] != null 
-          ? DateTime.parse(json['pausedAt'] as String) 
+      pausedAt: json['pausedAt'] != null
+          ? DateTime.parse(json['pausedAt'] as String)
           : null,
-      completedAt: json['completedAt'] != null 
-          ? DateTime.parse(json['completedAt'] as String) 
+      completedAt: json['completedAt'] != null
+          ? DateTime.parse(json['completedAt'] as String)
           : null,
       totalTime: Duration(seconds: json['totalTime'] as int? ?? 0),
       status: TimerStatus.values.firstWhere(
@@ -103,20 +103,20 @@ class Timer extends Equatable {
     );
   }
 
-    @override
+  @override
   List<Object?> get props => [
-        id,
-        description,
-        projectId,
-        taskId,
-        isFavorite,
-        createdAt,
-        startedAt,
-        pausedAt,
-        completedAt,
-        totalTime,
-        status,
-      ];
+    id,
+    description,
+    projectId,
+    taskId,
+    isFavorite,
+    createdAt,
+    startedAt,
+    pausedAt,
+    completedAt,
+    totalTime,
+    status,
+  ];
 
   Map<String, dynamic> toJson() {
     return {

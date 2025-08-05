@@ -4,11 +4,10 @@ EdgeInsets pad({
   double both = 0,
   double? horiz,
   double? vert,
-}) =>
-    EdgeInsets.symmetric(
-      horizontal:horiz ?? both,
-      vertical: vert ?? both,
-    );
+}) => EdgeInsets.symmetric(
+  horizontal: horiz ?? both,
+  vertical: vert ?? both,
+);
 
 EdgeInsets padOnly({
   double? top,
@@ -17,8 +16,9 @@ EdgeInsets padOnly({
   double? bottom,
 }) {
   return EdgeInsets.only(
-      top: top ?? 0,
-      bottom: bottom ?? 0,
-      left: left ?? 0,
-      right:right ?? 0);
+    top: top ?? 0,
+    bottom: bottom ?? 0,
+    left: left ?? 0,
+    right: right ?? 0,
+  );
 }

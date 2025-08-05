@@ -18,6 +18,13 @@ class CollapsibleTimerItem extends StatelessWidget {
 
   final Timer timer;
 
+  String _getTimeText(CollapsibleTimerCubit cubit) {
+    if (timer.status == TimerStatus.completed) {
+      return 'Completed ${cubit.formatTime(timer.completedAt!)}';
+    }
+    return 'Start Time ${cubit.formatTime(timer.createdAt)}';
+  }
+
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
@@ -64,11 +71,7 @@ class CollapsibleTimerItem extends StatelessWidget {
                             ),
                             gapH4,
                             Text(
-                              timer.status == TimerStatus.completed
-                                  ? 'Completed'
-                                      ' ${cubit.formatTime(timer.completedAt!)}'
-                                  : 'Start Time'
-                                        ' ${cubit.formatTime(timer.createdAt)}',
+                              _getTimeText(cubit),
                               style: AppTextStyles.bodySmall,
                             ),
                           ],

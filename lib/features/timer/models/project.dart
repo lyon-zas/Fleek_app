@@ -2,16 +2,18 @@ import 'package:equatable/equatable.dart';
 import 'package:uuid/uuid.dart';
 
 class Project extends Equatable {
-
   const Project({
     required this.id,
     required this.name,
-    required this.color, required this.createdAt, this.description,
+    required this.color,
+    required this.createdAt,
+    this.description,
   });
 
   factory Project.create({
     required String name,
-    required String color, String? description,
+    required String color,
+    String? description,
   }) {
     return Project(
       id: const Uuid().v4(),
