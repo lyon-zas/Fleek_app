@@ -151,10 +151,10 @@ void main() {
 
       test('pauseTimer changes status to paused and updates total time', () {
         // First start the timer
-        timerCubit..startTimer(testTimer.id)
-
-        // Then pause it
-        ..pauseTimer(testTimer.id);
+        timerCubit
+          ..startTimer(testTimer.id)
+          // Then pause it
+          ..pauseTimer(testTimer.id);
 
         final timer = timerCubit.state.timers.firstWhere(
           (t) => t.id == testTimer.id,
@@ -167,10 +167,10 @@ void main() {
 
       test('stopTimer changes status to completed', () {
         // First start the timer
-        timerCubit..startTimer(testTimer.id)
-
-        // Then stop it
-        ..stopTimer(testTimer.id);
+        timerCubit
+          ..startTimer(testTimer.id)
+          // Then stop it
+          ..stopTimer(testTimer.id);
 
         final timer = timerCubit.state.timers.firstWhere(
           (t) => t.id == testTimer.id,
@@ -186,13 +186,12 @@ void main() {
           projectId: testProject.id,
           taskId: testTask.id,
         );
-        timerCubit..addTimer(timer2)
-
-        // Start first timer
-        ..startTimer(testTimer.id)
-
-        // Start second timer (should pause first)
-        ..startTimer(timer2.id);
+        timerCubit
+          ..addTimer(timer2)
+          // Start first timer
+          ..startTimer(testTimer.id)
+          // Start second timer (should pause first)
+          ..startTimer(timer2.id);
 
         final timer1 = timerCubit.state.timers.firstWhere(
           (t) => t.id == testTimer.id,
@@ -677,12 +676,11 @@ void main() {
           ..addProject(project)
           ..addTask(task)
           ..addTimer(timer)
-
-        // Rapid operations
-        ..startTimer(timer.id)
-        ..pauseTimer(timer.id)
-        ..startTimer(timer.id)
-        ..stopTimer(timer.id);
+          // Rapid operations
+          ..startTimer(timer.id)
+          ..pauseTimer(timer.id)
+          ..startTimer(timer.id)
+          ..stopTimer(timer.id);
 
         final finalTimer = timerCubit.state.timers.firstWhere(
           (t) => t.id == timer.id,

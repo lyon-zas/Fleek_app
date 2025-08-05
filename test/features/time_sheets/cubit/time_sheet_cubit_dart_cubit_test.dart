@@ -61,9 +61,10 @@ void main() {
         'multiple changeTab calls emit correct states',
         build: () => timeSheetCubit,
         act: (cubit) {
-          cubit..changeTab(2)
-          ..changeTab(3)
-          ..changeTab(1);
+          cubit
+            ..changeTab(2)
+            ..changeTab(3)
+            ..changeTab(1);
         },
         expect: () => [
           const TimeSheetTabChanged(2),
@@ -101,9 +102,10 @@ void main() {
         'multiple setCurrentRoute calls emit correct states',
         build: () => timeSheetCubit,
         act: (cubit) {
-          cubit..setCurrentRoute('/timer')
-          ..setCurrentRoute('/timer/create')
-          ..setCurrentRoute('/timer/list');
+          cubit
+            ..setCurrentRoute('/timer')
+            ..setCurrentRoute('/timer/create')
+            ..setCurrentRoute('/timer/list');
         },
         expect: () => [
           const TimeSheetRouteChanged('/timer'),
@@ -148,8 +150,9 @@ void main() {
         'transition from tab to route state',
         build: () => timeSheetCubit,
         act: (cubit) {
-          cubit..changeTab(2)
-          ..setCurrentRoute('/timer');
+          cubit
+            ..changeTab(2)
+            ..setCurrentRoute('/timer');
         },
         expect: () => [
           const TimeSheetTabChanged(2),
@@ -161,8 +164,9 @@ void main() {
         'transition from route to tab state',
         build: () => timeSheetCubit,
         act: (cubit) {
-          cubit..setCurrentRoute('/timer')
-          ..changeTab(3);
+          cubit
+            ..setCurrentRoute('/timer')
+            ..changeTab(3);
         },
         expect: () => [
           const TimeSheetRouteChanged('/timer'),
@@ -174,10 +178,11 @@ void main() {
         'mixed state transitions',
         build: () => timeSheetCubit,
         act: (cubit) {
-          cubit..changeTab(1)
-          ..setCurrentRoute('/timer')
-          ..changeTab(2)
-          ..setCurrentRoute('/timer/create');
+          cubit
+            ..changeTab(1)
+            ..setCurrentRoute('/timer')
+            ..changeTab(2)
+            ..setCurrentRoute('/timer/create');
         },
         expect: () => [
           const TimeSheetTabChanged(1),
@@ -323,8 +328,9 @@ void main() {
 
       test('rapid state changes', () {
         for (var i = 0; i < 10; i++) {
-          timeSheetCubit..changeTab(i)
-          ..setCurrentRoute('/route$i');
+          timeSheetCubit
+            ..changeTab(i)
+            ..setCurrentRoute('/route$i');
         }
 
         expect(timeSheetCubit.state, const TimeSheetRouteChanged('/route9'));
