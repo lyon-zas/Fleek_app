@@ -15,6 +15,9 @@
     }
   ],
   "useGitignore": true,
+  "ignorePaths": [
+    "AI_USAGE.md"
+  ],
   "words": [
     "Contador",
     "fleet",
