@@ -20,7 +20,7 @@ class CollapsibleTimerItem extends StatelessWidget {
   final Timer timer;
 
   String _getTimeText(CollapsibleTimerCubit cubit) {
-    if (timer.status == TimerStatus.completed) {
+    if (timer.status == TimerStatus.completed && timer.completedAt != null) {
       return 'Completed ${cubit.formatTime(timer.completedAt!)}';
     }
     return 'Start Time ${cubit.formatTime(timer.createdAt)}';
